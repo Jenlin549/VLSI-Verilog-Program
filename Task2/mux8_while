@@ -1,0 +1,17 @@
+module mux8_while(Y, I, S);
+    input [7:0] I;
+    input [2:0] S;
+    output reg Y;
+
+    integer i;
+
+    always @(*) begin
+        i = 0;
+        Y = 0;
+        while(i < 8) begin
+            if(i == S)
+                Y = I[i];
+            i = i + 1;
+        end
+    end
+endmodule
